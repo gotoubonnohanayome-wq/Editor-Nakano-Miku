@@ -1,1 +1,86 @@
-hello word
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tautan Sosial Media Saya</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root { --latar:#3b2fd9; --teks:#ffffff; --kartu:#ffffff; --tinta:#17123f; --bayang:#17123f; color-scheme:light; }
+  @media (prefers-color-scheme: dark) {
+    :root { --latar:#141033; --teks:#f2f0ff; --kartu:#262056; --tinta:#f2f0ff; --bayang:#08061a; color-scheme:dark; }
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { min-height:100vh; background:var(--latar); color:var(--teks); font-family:'Bricolage Grotesque',system-ui,sans-serif; padding:48px 20px; }
+  main { max-width:440px; margin:0 auto; }
+  .foto { width:104px; height:104px; border-radius:50%; background:#ffd23f center/cover; color:#17123f; display:grid; place-items:center; font-size:48px; font-weight:800; border:4px solid #fff; }
+  h1 { font-size:clamp(36px,10vw,52px); font-weight:800; line-height:1; margin:20px 0 10px; overflow-wrap:anywhere; }
+  .bio { font-size:17px; line-height:1.5; margin-bottom:32px; }
+  .tautan { display:flex; align-items:center; gap:14px; padding:14px; margin-bottom:16px; background:var(--kartu); color:var(--tinta); text-decoration:none; border-radius:16px; box-shadow:6px 6px 0 var(--bayang); transition:transform .15s, box-shadow .15s; }
+  .tautan:hover { transform:translate(3px,3px); box-shadow:3px 3px 0 var(--bayang); }
+  .tautan:focus-visible, button:focus-visible { outline:3px solid #ffd23f; outline-offset:3px; }
+  .ikon { width:46px; height:46px; flex:none; border-radius:12px; display:grid; place-items:center; color:#fff; font-weight:800; font-size:18px; }
+  .nama { font-weight:600; font-size:18px; }
+  .akun { font-size:14px; opacity:.7; }
+  button { display:block; margin:28px auto 0; padding:12px 24px; font:600 15px 'Bricolage Grotesque',system-ui,sans-serif; background:#ffd23f; color:#17123f; border:0; border-radius:999px; cursor:pointer; }
+  @media (prefers-reduced-motion: reduce) { .tautan { transition:none; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="foto" id="foto"></div>
+  <h1 id="nama"></h1>
+  <p class="bio" id="bio"></p>
+  <nav id="daftar"></nav>
+  <button id="salin">Salin link halaman</button>
+</main>
+
+<script>
+// ====== UBAH BAGIAN INI SAJA ======
+const profil = {
+  nama: "Nama Kamu",
+  bio: "Tulis perkenalan singkat tentang kamu di sini.",
+  foto: ""   // contoh: "foto.jpg" (simpan di folder yang sama)
+};
+
+// url yang dikosongkan ("") tidak akan ditampilkan
+const tautan = [
+  { nama:"Instagram", akun:"@username", url:"https://instagram.com/username", ikon:"IG", warna:"#d6247a" },
+  { nama:"TikTok",    akun:"@username", url:"https://tiktok.com/@username",   ikon:"TT", warna:"#111111" },
+  { nama:"YouTube",   akun:"Channel Saya", url:"https://youtube.com/@username", ikon:"YT", warna:"#d91f1f" },
+  { nama:"WhatsApp",  akun:"Chat saya", url:"https://wa.me/6281234567890",    ikon:"WA", warna:"#128c4a" },
+  { nama:"Facebook",  akun:"Nama Kamu", url:"https://facebook.com/username",  ikon:"FB", warna:"#1463d8" },
+  { nama:"GitHub",    akun:"username",  url:"https://github.com/username",    ikon:"GH", warna:"#444c56" }
+];
+// ==================================
+
+document.getElementById("nama").textContent = profil.nama;
+document.getElementById("bio").textContent = profil.bio;
+const foto = document.getElementById("foto");
+if (profil.foto) foto.style.backgroundImage = `url("${profil.foto}")`;
+else foto.textContent = profil.nama.charAt(0);
+
+const daftar = document.getElementById("daftar");
+tautan.filter(t => t.url).forEach(t => {
+  const a = document.createElement("a");
+  a.className = "tautan";
+  a.href = t.url;
+  a.target = "_blank";
+  a.rel = "noopener";
+  a.innerHTML = `<span class="ikon" style="background:${t.warna}">${t.ikon}</span>
+    <span><div class="nama">${t.nama}</div><div class="akun">${t.akun}</div></span>`;
+  daftar.appendChild(a);
+});
+
+const tombol = document.getElementById("salin");
+tombol.onclick = async () => {
+  try {
+    await navigator.clipboard.writeText(location.href);
+    tombol.textContent = "Link tersalin";
+  } catch {
+    tombol.textContent = "Gagal menyalin, salin dari address bar";
+  }
+};
+</script>
+</body>
+</html>
