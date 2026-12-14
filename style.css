@@ -1,0 +1,131 @@
+
+:root {
+  --latar: #3b2fd9;
+  --teks: #ffffff;
+  --kartu: #ffffff;
+  --tinta: #17123f;
+  --bayang: #17123f;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --latar: #141033;
+    --teks: #f2f0ff;
+    --kartu: #262056;
+    --tinta: #f2f0ff;
+    --bayang: #08061a;
+    color-scheme: dark;
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--latar);
+  color: var(--teks);
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  padding: 48px 20px;
+}
+
+main {
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+.foto {
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  background: #ffd23f center/cover;
+  color: #17123f;
+  display: grid;
+  place-items: center;
+  font-size: 48px;
+  font-weight: 800;
+  border: 4px solid #fff;
+}
+
+h1 {
+  font-size: clamp(36px, 10vw, 52px);
+  font-weight: 800;
+  line-height: 1;
+  margin: 20px 0 10px;
+  overflow-wrap: anywhere;
+}
+
+.bio {
+  font-size: 17px;
+  line-height: 1.5;
+  margin-bottom: 32px;
+}
+
+.tautan {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  margin-bottom: 16px;
+  background: var(--kartu);
+  color: var(--tinta);
+  text-decoration: none;
+  border-radius: 16px;
+  box-shadow: 6px 6px 0 var(--bayang);
+  transition: transform .15s, box-shadow .15s;
+}
+
+.tautan:hover {
+  transform: translate(3px, 3px);
+  box-shadow: 3px 3px 0 var(--bayang);
+}
+
+.tautan:focus-visible,
+button:focus-visible {
+  outline: 3px solid #ffd23f;
+  outline-offset: 3px;
+}
+
+.ikon {
+  width: 46px;
+  height: 46px;
+  flex: none;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-weight: 800;
+  font-size: 18px;
+}
+
+.nama {
+  font-weight: 600;
+  font-size: 18px;
+}
+
+.akun {
+  font-size: 14px;
+  opacity: .7;
+}
+
+button {
+  display: block;
+  margin: 28px auto 0;
+  padding: 12px 24px;
+  font: 600 15px 'Bricolage Grotesque', system-ui, sans-serif;
+  background: #ffd23f;
+  color: #17123f;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tautan {
+    transition: none;
+  }
+}
