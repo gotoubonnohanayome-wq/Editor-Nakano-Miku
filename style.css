@@ -49,6 +49,10 @@ main {
   font-size: 48px;
   font-weight: 800;
   border: 4px solid #fff;
+
+  /* Posisi tengah horizontal */
+  margin-left: auto;
+  margin-right: auto;
 }
 
 h1 {
