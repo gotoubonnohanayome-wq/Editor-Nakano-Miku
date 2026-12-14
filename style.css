@@ -57,7 +57,7 @@ main {
 
 h1 {
   font-size: clamp(36px, 10vw, 52px);
-  font-weight: 800;
+  font-weight: 1000;
   line-height: 1;
   margin: 20px 0 10px;
   overflow-wrap: anywhere;
